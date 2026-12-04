@@ -1,0 +1,7 @@
+build/
+obj_dir/
+formal/*/*_prove*/
+formal/*/*_bmc*/
+formal/*/mut.sby
+sim/vec/*.txt
+build_*.log

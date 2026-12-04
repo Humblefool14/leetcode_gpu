@@ -1,4 +1,4 @@
-# ad_common: shared primitives for ad_rop, ad_su and ad_vf
+# ad_common: shared primitives for ad_rop, ad_su, ad_vf and ad_tu
 
 One copy of every generic building block (arbiters, FIFOs, delay lines, skid buffers, RAMs,
 popcount, the AMB client mux), each written once, parameterized, and verified by **one formal
@@ -12,6 +12,7 @@ workspace/
   ad_rop/      ROP   -- reads ../ad_common/rtl/common/... from its .f lists and .sby files
   ad_su/       SU    -- same
   ad_vf/       VF    -- same
+  ad_tu/       TU    -- same (sim file list sim/tb/ad_tu_files.f, formal .sby [files])
 ```
 The designs refer to the library by relative path (`../ad_common/...` in sim file lists,
 `../../../ad_common/...` in formal `[files]`), so the four directories must sit side by side.
@@ -28,6 +29,7 @@ In a real repository this is a git submodule (or a package path variable) at the
 | `ad_ram_tdp` | `rtl/common/mem/ad_ram_tdp.v` | Port A read/write (read-first) + port B read | `ad_mem_tdpram` (SU) |
 | `ad_ram_sp_be` | `rtl/common/mem/ad_ram_sp_be.v` | Single port, byte write enables | `ad_cache_ram` (ROP) |
 | `ad_popcount` | `rtl/common/math/ad_popcount.v` | Number of ones of a W-bit word | `ad_gfx_popc32` (SU) |
+| `ad_lzc` | `rtl/common/math/ad_lzc.v` | Leading-zero count / msb index of a W-bit word | (new, for ad_tu: LOD log2, fp32 rounding) |
 | `rec_arbiter` | `rtl/common/arb/rec_arbiter.sv` | Fixed priority (lowest index), log depth; also the priority encoder | `ad_hazard_prienc` (ROP), `ad_vf_vc_penc` (VF) |
 | `rr_pick` | `rtl/common/arb/rr_pick.sv` | Round-robin choice from an external pointer | `ad_su_rr_pick` (SU) |
 | `rr_arbiter` | `rtl/common/arb/rr_arbiter.sv` | Round-robin with its own pointer | (new) |
@@ -58,6 +60,7 @@ Each `formal/<prim>/fv_<prim>.sv` is written once, parameterized like the module
 | ad_ram_1r1w / ad_ram_tdp | for a symbolic address, a read returns the last value written before the read's cycle; outputs hold while not enabled |
 | ad_ram_sp_be | for a symbolic address and byte, a read returns the byte last written with its enable |
 | ad_popcount | equal to a reference written another way |
+| ad_lzc | lzc equal to a shift-until-msb reference; in >> msb == 1; zero flag |
 | rec_arbiter / rr_pick | equal to "lowest set bit" / "first request at or after ptr" for every input |
 | rr_arbiter / qos_arbiter | one-hot grant to a requester; starvation bounds (N-1; QoS burst and wait bounds) |
 | ad_amb_mux | hand-written harness: AMB client properties, tag routing, no reuse of live tags (N = 2, as every instance; reduced payload width) |
@@ -75,8 +78,27 @@ width-capped proof covers it, and `ad_rop_cache`'s own formal runs with the real
 
 **Mutations.** Every primitive has a `-DMUT_*` that must make its harness fail:
 `MUT_FIFO_NOFULL`, `MUT_DELAY_SHORT`, `MUT_SKID_LOSS`, `MUT_RAM_WFIRST`, `MUT_RAM_TDP_WFIRST`,
-`MUT_RAM_BE_ALL`, `MUT_POPC_SKIP0`, `MUT_RR_STUCK`, `MUT_QOS_NOCNT`, `MUT_MUX_FIXPRI`,
+`MUT_RAM_BE_ALL`, `MUT_POPC_SKIP0`, `MUT_LZC_OFF1`, `MUT_RR_STUCK`, `MUT_QOS_NOCNT`, `MUT_MUX_FIXPRI`,
 `MUT_MUX_NOLOCK`.
+
+## Simulation models
+
+| Model | Path | What it is |
+| --- | --- | --- |
+| `ad_amb_mem`, `ad_amb_mem_ooo` | `sim/common/` | RAM-backed AMB memories (in order; independent read/write channels). |
+| `ad_amb_rom` | `sim/common/ad_amb_rom.sv` | Read-only AMB memory whose contents are a formula (word a = (a >> 2) × 0x9E3779B1), random accept and latency, out-of-order responses, optional error lines; counts reads and the most requests outstanding.  Added for ad_tu (reference: ad_tu/sim/model/tumodel.py `mem_word`, `mem_bad`). |
+
+## Running the formal without SymbiYosys
+
+`scripts/run_formal.sh` uses SymbiYosys when installed (`yowasp-sby`, or `sby`), else
+`scripts/fv_run.py`, which runs the same `.sby` file with plain `yosys`, `yosys-abc` (pdr, bmc3) and
+`yosys-smtbmc` (k-induction, BMC), following sby's model flow.  `scripts/mutations.sh` does the same.
+Every primitive task and every mutation gives the same verdict with either front end.
+
+`scripts/scan_instances.py` now merges into `formal/instances.json`: designs that are not in the workspace
+are skipped and their earlier configurations kept, so one design can be rescanned alone (it also runs with a
+plain `yosys`).  ad_tu added: ad_fifo (529, 4), ad_ram_1r1w (256, 8, 256) and (512, 7, 128), ad_popcount (4),
+ad_lzc (16, 33, 80), rec_arbiter (2, 4, 8, 16, 32).
 
 ## What stays in the designs
 

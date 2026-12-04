@@ -44,6 +44,8 @@ PRIMS = {
                          corners=[(2, 1, 1), (8, 3, 4), (6, 3, 3)], bmc=lambda c: 8),
     'ad_popcount': dict(rtl=['rtl/common/math/ad_popcount.v'], params=['W'],
                         corners=[(1,), (2,), (7,), (16,), (32,)], bmc=None),
+    'ad_lzc': dict(rtl=['rtl/common/math/ad_lzc.v'], params=['W'],
+                   corners=[(1,), (2,), (5,), (16,), (33,), (80,)], bmc=None),
     'rec_arbiter': dict(rtl=ARB, params=['N'], corners=[(n,) for n in (1, 2, 3, 4, 5, 7, 8, 13, 16, 32, 64)],
                         bmc=None),
     'rr_pick': dict(rtl=ARB, params=['N'], corners=[(n,) for n in (1, 2, 3, 5, 6, 8, 13, 16)], bmc=None),
