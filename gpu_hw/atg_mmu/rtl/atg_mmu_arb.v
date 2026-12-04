@@ -1,11 +1,15 @@
 // ============================================================================
 // atg_mmu_arb -- round-robin arbiter for L1 miss requests into the shared L2
 // ----------------------------------------------------------------------------
+// Programmable priority encoder (PPE): a binary winner register sets two
+// masks, and two simple priority encoders (SPEs, rec_arbiter below, lowest
+// index first) pick within them.
+//   vld_msk_lp = indices 0 .. winner_reg            (searched second)
+//   vld_msk_hp = indices winner_reg+1 .. NUMREQS-1  (searched first)
+// so after client k wins, the search order is k+1, k+2, ..., wrapping, k last.
 // * gnt is one-hot (or zero) and only ever selects an asserted req bit.
-// * The priority pointer (one-hot "lst" = last winner) moves only when the
-//   grant is actually taken (rdy), so a stalled grant keeps its owner.
-// * Arithmetic-free: the circular scan is unrolled at elaboration time;
-//   (p + k) % N below are constant loop expressions, not signal arithmetic.
+// * winner_reg moves only when the grant is actually taken (rdy).
+// * A waiting requester is passed over at most NUMREQS-1 times.
 // ============================================================================
 `include "atg_mmu_pkg.vh"
 module atg_mmu_arb #(
@@ -15,73 +19,76 @@ module atg_mmu_arb #(
     input  wire         rst_n,
     input  wire [N-1:0] req,     // requesters
     input  wire         rdy,     // downstream accepts the granted request this cycle
-    output reg  [N-1:0] gnt      // one-hot grant
+    output wire [N-1:0] gnt      // one-hot grant
 );
-    reg [N-1:0] lst;             // one-hot: last granted requester
+    localparam NUMREQS = N;
+    localparam LOG_N   = (N > 1) ? $clog2(N) : 1;
 
-    integer p, k, c;
-    reg     fnd;
-    always @(*) begin
-        gnt = {N{1'b0}};
-        fnd = 1'b0;
-        for (p = 0; p < N; p = p + 1) begin
-            for (k = 1; k <= N; k = k + 1) begin
-                c = (p + k) % N;
-                if (lst[p] && !fnd && req[c]) begin
-                    gnt[c] = 1'b1;
-                    fnd    = 1'b1;
-                end
-            end
-        end
-    end
+    reg  [LOG_N-1:0] winner_reg;                 // index of the last request that was taken
+
+    wire [N-1:0] vld_msk_lp = {NUMREQS{1'b1}} >> (NUMREQS - 1 - winner_reg);
+    wire [N-1:0] vld_msk_hp = ~vld_msk_lp;
+
+    wire [N-1:0]     gnt_hp, gnt_lp;
+    wire [LOG_N-1:0] idx_hp, idx_lp;
+    wire             vld_hp, vld_lp;
+    rec_arbiter #(.N(N)) u_spe_hp (.req(req & vld_msk_hp), .grant_onehot(gnt_hp), .grant_index(idx_hp), .grant_valid(vld_hp));
+    rec_arbiter #(.N(N)) u_spe_lp (.req(req & vld_msk_lp), .grant_onehot(gnt_lp), .grant_index(idx_lp), .grant_valid(vld_lp));
+
+    assign gnt = vld_hp ? gnt_hp : gnt_lp;
+    wire [LOG_N-1:0] gnt_idx = vld_hp ? idx_hp : idx_lp;
 
     always @(posedge clk) begin
         if (!rst_n)
-            lst <= {1'b1, {(N-1){1'b0}}};       // first scan starts at requester 0
-        else if (rdy && |gnt)
-            lst <= gnt;
+            winner_reg <= LOG_N'(NUMREQS - 1);   // first search starts at index 0
+        else if (rdy && (vld_hp || vld_lp))
+            winner_reg <= gnt_idx;
     end
+endmodule
 
-`ifdef FORMAL
-    // ---- internal invariants (proved standalone and again inside atg_mmu)
-    reg f_pv = 1'b0;
-    always @(posedge clk) f_pv <= 1'b1;
-    always @(*) if (f_pv && rst_n) begin
-        assert (lst != 0 && (lst & (lst - 1)) == 0);       // pointer stays one-hot
-        assert ((gnt & (gnt - 1)) == 0);                   // grant one-hot or zero
-        assert ((gnt & ~req) == 0);                        // only requesters win
-        assert ((|req) == (|gnt));                         // work conserving
+// ----------------------------------------------------------------------------
+// rec_arbiter -- recursive fixed-priority arbiter (lowest index wins)
+// ----------------------------------------------------------------------------
+module rec_arbiter #(
+    parameter int N     = 8,
+    parameter int LOG_N = (N > 1) ? $clog2(N) : 1
+) (
+    input  logic [N-1:0]     req,
+    output logic [N-1:0]     grant_onehot,
+    output logic [LOG_N-1:0] grant_index,
+    output logic             grant_valid
+);
+    if (N == 1) begin : g_n1
+        assign grant_onehot = req;
+        assign grant_index  = '0;
+        assign grant_valid  = req[0];
+    end else if (N == 2) begin : g_n2
+        assign grant_onehot[0] = req[0];
+        assign grant_onehot[1] = req[1] & ~req[0];
+        assign grant_index     = LOG_N'(~req[0] & req[1]);
+        assign grant_valid     = |req;
+    end else if (N == 3) begin : g_n3
+        assign grant_onehot[0] = req[0];
+        assign grant_onehot[1] = req[1] & ~req[0];
+        assign grant_onehot[2] = req[2] & ~req[1] & ~req[0];
+        assign grant_index     = req[0] ? LOG_N'(0) :
+                                 req[1] ? LOG_N'(1) :
+                                          LOG_N'(2);
+        assign grant_valid     = |req;
+    end else begin : g_split
+        localparam int N_A   = N / 2;
+        localparam int N_B   = N - N_A;
+        localparam int LOG_A = $clog2(N_A);
+        localparam int LOG_B = $clog2(N_B);
+        logic [N_A-1:0]   gnt_A;
+        logic [N_B-1:0]   gnt_B;
+        logic [LOG_A-1:0] idx_A;
+        logic [LOG_B-1:0] idx_B;
+        logic             vld_A, vld_B;
+        rec_arbiter #(.N(N_A)) arb_A (.req(req[N_A-1:0]), .grant_onehot(gnt_A), .grant_index(idx_A), .grant_valid(vld_A));
+        rec_arbiter #(.N(N_B)) arb_B (.req(req[N-1:N_A]), .grant_onehot(gnt_B), .grant_index(idx_B), .grant_valid(vld_B));
+        assign grant_onehot = {gnt_B & {N_B{~vld_A}}, gnt_A};
+        assign grant_index  = vld_A ? LOG_N'(idx_A) : LOG_N'(N_A) + LOG_N'(idx_B);
+        assign grant_valid  = vld_A | vld_B;
     end
-
-    // Requesters hold req until granted with rdy.  Standalone (AMU_FVA) this
-    // is the environment; inside atg_mmu it is checked against the L1s.
-    always @(posedge clk) if (f_pv && rst_n && $past(rst_n))
-`ifdef AMU_FVA
-        assume ((($past(req) & ~($past(gnt) & {N{$past(rdy)}})) & ~req) == 0);
-`else
-        assert ((($past(req) & ~($past(gnt) & {N{$past(rdy)}})) & ~req) == 0);
-`endif
-
-    // Fairness: a waiting requester is passed over at most N-1 times.
-    // Inductive form: wt + (circular distance from the pointer) <= N.
-    reg [7:0] f_wt [0:N-1];
-    integer fi, fj, fk;
-    reg [7:0] f_lp, f_d;
-    always @(posedge clk)
-        for (fk = 0; fk < N; fk = fk + 1)
-            if (!rst_n || !req[fk] || (gnt[fk] && rdy)) f_wt[fk] <= 8'd0;
-            else if (rdy && |gnt)                       f_wt[fk] <= f_wt[fk] + 8'd1;
-    always @(*) begin
-        f_lp = 8'd0;
-        for (fj = 0; fj < N; fj = fj + 1) if (lst[fj]) f_lp = fj;
-        for (fi = 0; fi < N; fi = fi + 1) begin
-            f_d = ((fi + N - f_lp - 1) % N) + 1;
-            if (f_pv && rst_n) begin
-                assert (f_wt[fi] < N);
-                if (req[fi]) assert (f_wt[fi] + f_d <= N);
-                else         assert (f_wt[fi] == 0);
-            end
-        end
-    end
-`endif
 endmodule

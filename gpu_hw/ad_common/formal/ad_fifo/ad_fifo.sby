@@ -17,6 +17,7 @@ bmc_w45_depth32
 bmc_w35_depth4
 bmc_w55_depth4
 bmc_w275_depth8
+bmc_w529_depth4
 
 [options]
 prove_w1_depth2: mode prove
@@ -53,6 +54,8 @@ bmc_w55_depth4: mode bmc
 bmc_w55_depth4: depth 14
 bmc_w275_depth8: mode bmc
 bmc_w275_depth8: depth 12
+bmc_w529_depth4: mode bmc
+bmc_w529_depth4: depth 12
 
 [engines]
 prove_w1_depth2: smtbmc z3
@@ -72,6 +75,7 @@ bmc_w45_depth32: abc bmc3
 bmc_w35_depth4: abc bmc3
 bmc_w55_depth4: abc bmc3
 bmc_w275_depth8: abc bmc3
+bmc_w529_depth4: abc bmc3
 
 [script]
 read -formal -DAD_FV_FIFO ad_fifo.v fv_ad_fifo.sv
@@ -109,6 +113,8 @@ bmc_w55_depth4: chparam -set W 55 fv_ad_fifo
 bmc_w55_depth4: chparam -set DEPTH 4 fv_ad_fifo
 bmc_w275_depth8: chparam -set W 275 fv_ad_fifo
 bmc_w275_depth8: chparam -set DEPTH 8 fv_ad_fifo
+bmc_w529_depth4: chparam -set W 529 fv_ad_fifo
+bmc_w529_depth4: chparam -set DEPTH 4 fv_ad_fifo
 prep -top fv_ad_fifo
 techmap t:$shiftx
 setundef -zero
