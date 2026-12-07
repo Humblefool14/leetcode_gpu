@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-07T16:10:32" hostname="vm" package="ovf" id="0" name="default" tests="17" errors="0" failures="2" time="0" skipped="16">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="FAIL"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+<failure type="FAIL" message="Task returned status FAIL." />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:37.7-37.37" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:37.7-37.37" id="_witness_.check_ad_fp_rounding_fv_sv_37_assert_112">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:38.7-38.30" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:38.7-38.30" id="_witness_.check_ad_fp_rounding_fv_sv_38_assert_114">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:41.5-41.34" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:41.5-41.34" id="_witness_.check_ad_fp_rounding_fv_sv_41_assert_116">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:42.5-42.42" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:42.5-42.42" id="_witness_.check_ad_fp_rounding_fv_sv_42_assert_120">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:44.32-44.44" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:44.32-44.44" id="_witness_.check_ad_fp_rounding_fv_sv_44_assert_128">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:46.36-46.48" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:46.36-46.48" id="_witness_.check_ad_fp_rounding_fv_sv_46_assert_135">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:47.36-47.48" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:47.36-47.48" id="_witness_.check_ad_fp_rounding_fv_sv_47_assert_139">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:49.49-49.72" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:49.49-49.72" id="_witness_.check_ad_fp_rounding_fv_sv_49_assert_147">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:51.5-51.48" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:51.5-51.48" id="_witness_.check_ad_fp_rounding_fv_sv_51_assert_149">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:52.20-52.46" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:52.20-52.46" id="_witness_.check_ad_fp_rounding_fv_sv_52_assert_155">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:53.20-53.36" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:53.20-53.36" id="_witness_.check_ad_fp_rounding_fv_sv_53_assert_160">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:54.20-54.36" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:54.20-54.36" id="_witness_.check_ad_fp_rounding_fv_sv_54_assert_163">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:56.23-56.50" time="0" type="ASSERT" location="ad_fp_rounding_fv.sv:56.23-56.50" id="_witness_.check_ad_fp_rounding_fv_sv_56_assert_165" tracefile="engine_0/trace.vcd">
+<failure type="ASSERT" message="Property ASSERT in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:56.23-56.50 failed. Trace file: engine_0/trace.vcd" />
+</testcase>
+<testcase classname="default" name="Property COVER in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:58.5-58.43" time="0" type="COVER" location="ad_fp_rounding_fv.sv:58.5-58.43" id="_witness_.check_ad_fp_rounding_fv_sv_58_cover_169">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:59.5-59.43" time="0" type="COVER" location="ad_fp_rounding_fv.sv:59.5-59.43" id="_witness_.check_ad_fp_rounding_fv_sv_59_cover_174">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:60.5-60.27" time="0" type="COVER" location="ad_fp_rounding_fv.sv:60.5-60.27" id="_witness_.check_ad_fp_rounding_fv_sv_60_cover_179">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in ad_fp_rounding_fv at ad_fp_rounding_fv.sv:61.5-61.26" time="0" type="COVER" location="ad_fp_rounding_fv.sv:61.5-61.26" id="_witness_.check_ad_fp_rounding_fv_sv_61_cover_182">
+<skipped />
+</testcase>
+<system-out>SBY 16:10:32 [ovf] Removing directory '/home/claude/ad_fp_rounding/formal/ovf'.
+SBY 16:10:32 [ovf] Copy '/home/claude/ad_fp_rounding/formal/../rtl/ad_fp_rounding.sv' to '/home/claude/ad_fp_rounding/formal/ovf/src/ad_fp_rounding.sv'.
+SBY 16:10:32 [ovf] Copy '/home/claude/ad_fp_rounding/formal/ad_fp_rounding_fv.sv' to '/home/claude/ad_fp_rounding/formal/ovf/src/ad_fp_rounding_fv.sv'.
+SBY 16:10:32 [ovf] engine_0: smtbmc z3
+SBY 16:10:32 [ovf] base: starting process &quot;cd ovf/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 16:10:32 [ovf] base: finished (returncode=0)
+SBY 16:10:32 [ovf] prep: starting process &quot;cd ovf/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 16:10:32 [ovf] prep: finished (returncode=0)
+SBY 16:10:32 [ovf] smt2: starting process &quot;cd ovf/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 16:10:32 [ovf] smt2: finished (returncode=0)
+SBY 16:10:32 [ovf] engine_0: starting process &quot;cd ovf; yosys-smtbmc -s z3 --presat --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Solver: z3
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  BMC failed!
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Assert failed in ad_fp_rounding_fv: ad_fp_rounding_fv.sv:56.23-56.50 (_witness_.check_ad_fp_rounding_fv_sv_56_assert_165)
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Status: failed
+SBY 16:10:32 [ovf] engine_0: finished (returncode=1)
+SBY 16:10:32 [ovf] engine_0: Status returned by engine: FAIL
+SBY 16:10:32 [ovf] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 16:10:32 [ovf] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 16:10:32 [ovf] summary: engine_0 (smtbmc z3) returned FAIL
+SBY 16:10:32 [ovf] summary: counterexample trace: ovf/engine_0/trace.vcd
+SBY 16:10:32 [ovf] summary:   failed assertion ad_fp_rounding_fv._witness_.check_ad_fp_rounding_fv_sv_56_assert_165 at ad_fp_rounding_fv.sv:56.23-56.50
+SBY 16:10:32 [ovf] DONE (FAIL, rc=2)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

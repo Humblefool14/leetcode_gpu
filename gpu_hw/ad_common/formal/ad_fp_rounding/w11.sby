@@ -1,0 +1,17 @@
+[tasks]
+prove
+cover
+[options]
+prove: mode bmc
+prove: depth 1
+cover: mode cover
+cover: depth 1
+[engines]
+smtbmc z3
+[script]
+read -formal ad_fp_rounding.sv ad_fp_rounding_fv.sv
+chparam -set W 11 ad_fp_rounding_fv
+prep -top ad_fp_rounding_fv
+[files]
+../rtl/ad_fp_rounding.sv
+ad_fp_rounding_fv.sv

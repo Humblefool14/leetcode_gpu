@@ -1,0 +1,6 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+engine_0 (smtbmc z3) returned FAIL
+counterexample trace: engine_0/trace.vcd
+counterexample trace: engine_0/trace.yw
+  failed assertion ad_fp_rounding_fv._witness_.check_ad_fp_rounding_fv_sv_56_assert_165 at ad_fp_rounding_fv.sv:56.23-56.50
