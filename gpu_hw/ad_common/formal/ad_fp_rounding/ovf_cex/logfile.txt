@@ -1,0 +1,29 @@
+SBY 16:10:32 [ovf] Removing directory '/home/claude/ad_fp_rounding/formal/ovf'.
+SBY 16:10:32 [ovf] Copy '/home/claude/ad_fp_rounding/formal/../rtl/ad_fp_rounding.sv' to '/home/claude/ad_fp_rounding/formal/ovf/src/ad_fp_rounding.sv'.
+SBY 16:10:32 [ovf] Copy '/home/claude/ad_fp_rounding/formal/ad_fp_rounding_fv.sv' to '/home/claude/ad_fp_rounding/formal/ovf/src/ad_fp_rounding_fv.sv'.
+SBY 16:10:32 [ovf] engine_0: smtbmc z3
+SBY 16:10:32 [ovf] base: starting process "cd ovf/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 16:10:32 [ovf] base: finished (returncode=0)
+SBY 16:10:32 [ovf] prep: starting process "cd ovf/model; yosys -ql design_prep.log design_prep.ys"
+SBY 16:10:32 [ovf] prep: finished (returncode=0)
+SBY 16:10:32 [ovf] smt2: starting process "cd ovf/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 16:10:32 [ovf] smt2: finished (returncode=0)
+SBY 16:10:32 [ovf] engine_0: starting process "cd ovf; yosys-smtbmc -s z3 --presat --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Solver: z3
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  BMC failed!
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Assert failed in ad_fp_rounding_fv: ad_fp_rounding_fv.sv:56.23-56.50 (_witness_.check_ad_fp_rounding_fv_sv_56_assert_165)
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 16:10:32 [ovf] engine_0: ##   0:00:00  Status: failed
+SBY 16:10:32 [ovf] engine_0: finished (returncode=1)
+SBY 16:10:32 [ovf] engine_0: Status returned by engine: FAIL
+SBY 16:10:32 [ovf] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 16:10:32 [ovf] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 16:10:32 [ovf] summary: engine_0 (smtbmc z3) returned FAIL
+SBY 16:10:32 [ovf] summary: counterexample trace: ovf/engine_0/trace.vcd
+SBY 16:10:32 [ovf] summary:   failed assertion ad_fp_rounding_fv._witness_.check_ad_fp_rounding_fv_sv_56_assert_165 at ad_fp_rounding_fv.sv:56.23-56.50
+SBY 16:10:32 [ovf] DONE (FAIL, rc=2)

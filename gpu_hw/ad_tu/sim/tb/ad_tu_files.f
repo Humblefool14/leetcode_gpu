@@ -1,0 +1,30 @@
+# Every RTL file of ad_tu and the ad_common primitives it uses (paths from the ad_tu root;
+# ad_common sits beside ad_tu in the workspace).
+../ad_common/rtl/common/math/ad_lzc.v
+../ad_common/rtl/common/math/ad_popcount.v
+../ad_common/rtl/common/arb/rec_arbiter.sv
+../ad_common/rtl/common/fifo/ad_fifo.v
+../ad_common/rtl/common/mem/ad_ram_1r1w.v
+rtl/gpu/tu/ad_tu_fx32.v
+rtl/gpu/tu/ad_tu_unnorm.v
+rtl/gpu/tu/ad_tu_coord.v
+rtl/gpu/tu/ad_tu_layer.v
+rtl/gpu/tu/ad_tu_wrap.v
+rtl/gpu/tu/ad_tu_iclamp.v
+rtl/gpu/tu/ad_tu_toff.v
+rtl/gpu/tu/ad_tu_plane.v
+rtl/gpu/tu/ad_tu_lod.v
+rtl/gpu/tu/ad_tu_lsel.v
+rtl/gpu/tu/ad_tu_tcrd.v
+rtl/gpu/tu/ad_tu_foot.v
+rtl/gpu/tu/ad_tu_desc.v
+rtl/gpu/tu/ad_tu_addr.v
+rtl/gpu/tu/ad_tu_mshr.v
+rtl/gpu/tu/ad_tu_cache.v
+rtl/gpu/tu/ad_tu_fpre.v
+rtl/gpu/tu/ad_tu_fsum.v
+rtl/gpu/tu/ad_tu_frnd.v
+rtl/gpu/tu/ad_tu_fword.v
+rtl/gpu/tu/ad_tu_filter.v
+rtl/gpu/tu/ad_tu.v
+../ad_common/sim/common/ad_amb_rom.sv

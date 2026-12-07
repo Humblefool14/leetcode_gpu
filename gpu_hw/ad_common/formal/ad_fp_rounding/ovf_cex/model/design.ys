@@ -1,0 +1,8 @@
+# running in ovf/src/
+read -formal ad_fp_rounding.sv ad_fp_rounding_fv.sv
+chparam -set W 24 -set CHECK_NO_OVF 1 ad_fp_rounding_fv
+prep -top ad_fp_rounding_fv
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

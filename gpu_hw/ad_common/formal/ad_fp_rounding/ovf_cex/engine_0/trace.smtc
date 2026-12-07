@@ -1,0 +1,8 @@
+initial
+
+state 0
+assume (= [es] false)
+assume (= [m] #b011)
+assume (= [rs] #b01)
+assume (= [s] false)
+assume (= [v] #xffffff)

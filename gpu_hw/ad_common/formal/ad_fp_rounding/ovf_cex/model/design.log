@@ -1,0 +1,427 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `../model/design.ys' --
+
+1. Executing Verilog-2005 frontend: ad_fp_rounding.sv
+Parsing formal SystemVerilog input from `ad_fp_rounding.sv' to AST representation.
+Storing AST representation for module `$abstract\ad_fp_rounding'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: ad_fp_rounding_fv.sv
+Parsing formal SystemVerilog input from `ad_fp_rounding_fv.sv' to AST representation.
+Storing AST representation for module `$abstract\ad_fp_rounding_fv'.
+Successfully finished Verilog frontend.
+Parameter \W = 24
+Parameter \CHECK_NO_OVF = 1
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\ad_fp_rounding_fv'.
+Parameter \W = 24
+Parameter \CHECK_NO_OVF = 1
+Generating RTLIL representation for module `$paramod$8f6b617f92ba77e629388ff5636bac2a21000407\ad_fp_rounding_fv'.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.2. Executing AST frontend in derive mode using pre-parsed AST for module `\ad_fp_rounding_fv'.
+Generating RTLIL representation for module `\ad_fp_rounding_fv'.
+
+4.2.1. Analyzing design hierarchy..
+Top module:  \ad_fp_rounding_fv
+Parameter \DAT_WIDTH = 24
+
+4.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\ad_fp_rounding'.
+Parameter \DAT_WIDTH = 24
+Generating RTLIL representation for module `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+
+4.2.3. Analyzing design hierarchy..
+Top module:  \ad_fp_rounding_fv
+Used module:     $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000
+
+4.2.4. Analyzing design hierarchy..
+Top module:  \ad_fp_rounding_fv
+Used module:     $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000
+Removing unused module `$abstract\ad_fp_rounding_fv'.
+Removing unused module `$abstract\ad_fp_rounding'.
+Removed 2 unused modules.
+Module ad_fp_rounding_fv directly or indirectly contains formal properties -> setting "keep" attribute.
+
+4.3. Executing PROC pass (convert processes to netlists).
+
+4.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $ad_fp_rounding.sv:25$proc$185 in module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.
+Marked 1 switch rules as full_case in process $ad_fp_rounding.sv:25$proc$185 in module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.
+Marked 1 switch rules as full_case in process $ad_fp_rounding_fv.sv:34$proc$110 in module ad_fp_rounding_fv.
+Marked 1 switch rules as full_case in process $ad_fp_rounding_fv.sv:17$proc$93 in module ad_fp_rounding_fv.
+Removed a total of 1 dead cases.
+
+4.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 8 redundant assignments.
+Promoted 18 assignments to connections.
+
+4.3.4. Executing PROC_INIT pass (extract init attributes).
+
+4.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~12 debug messages>
+
+4.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.$ad_fp_rounding.sv:25$proc$185'.
+     1/2: $2\round_up[0:0]
+     2/2: $1\round_up[0:0]
+Creating decoders for process `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:34$proc$110'.
+     1/10: $ad_fp_rounding_fv.sv:56$assert$165_EN
+     2/10: $ad_fp_rounding_fv.sv:54$assert$163_EN
+     3/10: $ad_fp_rounding_fv.sv:53$assert$160_EN
+     4/10: $ad_fp_rounding_fv.sv:52$assert$155_EN
+     5/10: $ad_fp_rounding_fv.sv:49$assert$147_EN
+     6/10: $ad_fp_rounding_fv.sv:47$assert$139_EN
+     7/10: $ad_fp_rounding_fv.sv:46$assert$135_EN
+     8/10: $ad_fp_rounding_fv.sv:44$assert$128_EN
+     9/10: $ad_fp_rounding_fv.sv:38$assert$114_EN
+    10/10: $ad_fp_rounding_fv.sv:37$assert$112_EN
+Creating decoders for process `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+     1/1: $1\pick_hi[0:0]
+
+4.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.\round_up' from process `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.$ad_fp_rounding.sv:25$proc$185'.
+No latch inferred for signal `\ad_fp_rounding_fv.\x4' from process `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+No latch inferred for signal `\ad_fp_rounding_fv.\lo4' from process `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+No latch inferred for signal `\ad_fp_rounding_fv.\hi4' from process `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+No latch inferred for signal `\ad_fp_rounding_fv.\d_lo' from process `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+No latch inferred for signal `\ad_fp_rounding_fv.\d_hi' from process `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+No latch inferred for signal `\ad_fp_rounding_fv.\lo' from process `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+No latch inferred for signal `\ad_fp_rounding_fv.\hi' from process `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+No latch inferred for signal `\ad_fp_rounding_fv.\ref_mag' from process `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+No latch inferred for signal `\ad_fp_rounding_fv.\inexact' from process `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+No latch inferred for signal `\ad_fp_rounding_fv.\pick_hi' from process `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+
+4.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.$ad_fp_rounding.sv:25$proc$185'.
+Removing empty process `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.$ad_fp_rounding.sv:25$proc$185'.
+Found and cleaned up 9 empty switches in `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:34$proc$110'.
+Removing empty process `ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:34$proc$110'.
+Found and cleaned up 1 empty switch in `\ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+Removing empty process `ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:17$proc$93'.
+Cleaned up 12 empty switches.
+
+4.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.
+<suppressed ~5 debug messages>
+Optimizing module ad_fp_rounding_fv.
+<suppressed ~9 debug messages>
+
+4.4. Executing FUTURE pass.
+
+4.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.
+Optimizing module ad_fp_rounding_fv.
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000...
+Checking module ad_fp_rounding_fv...
+Found and reported 0 problems.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000..
+Finding unused cells or wires in module \ad_fp_rounding_fv..
+Removed 1 unused cells and 51 unused wires.
+<suppressed ~3 debug messages>
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.
+Optimizing module ad_fp_rounding_fv.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Computing hashes of 25 cells of `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Finding duplicate cells in `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Computing hashes of 21 cells of `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Finding duplicate cells in `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+<suppressed ~12 debug messages>
+Finding identical cells in module `\ad_fp_rounding_fv'.
+Computing hashes of 104 cells of `\ad_fp_rounding_fv'.
+Finding duplicate cells in `\ad_fp_rounding_fv'.
+Computing hashes of 89 cells of `\ad_fp_rounding_fv'.
+Finding duplicate cells in `\ad_fp_rounding_fv'.
+Computing hashes of 88 cells of `\ad_fp_rounding_fv'.
+Finding duplicate cells in `\ad_fp_rounding_fv'.
+<suppressed ~48 debug messages>
+Removed a total of 20 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$207.
+Running muxtree optimizer on module \ad_fp_rounding_fv..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 1 multiplexer ports.
+<suppressed ~29 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.
+  Optimizing cells in module \ad_fp_rounding_fv.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Computing hashes of 20 cells of `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Finding duplicate cells in `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Finding identical cells in module `\ad_fp_rounding_fv'.
+Computing hashes of 88 cells of `\ad_fp_rounding_fv'.
+Finding duplicate cells in `\ad_fp_rounding_fv'.
+Computing hashes of 87 cells of `\ad_fp_rounding_fv'.
+Finding duplicate cells in `\ad_fp_rounding_fv'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000..
+Finding unused cells or wires in module \ad_fp_rounding_fv..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~2 debug messages>
+
+4.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.
+Optimizing module ad_fp_rounding_fv.
+
+4.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \ad_fp_rounding_fv..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~26 debug messages>
+
+4.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.
+  Optimizing cells in module \ad_fp_rounding_fv.
+Performed a total of 0 changes.
+
+4.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Computing hashes of 20 cells of `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Finding duplicate cells in `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Finding identical cells in module `\ad_fp_rounding_fv'.
+Computing hashes of 87 cells of `\ad_fp_rounding_fv'.
+Finding duplicate cells in `\ad_fp_rounding_fv'.
+Removed a total of 0 cells.
+
+4.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000..
+Finding unused cells or wires in module \ad_fp_rounding_fv..
+
+4.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.
+Optimizing module ad_fp_rounding_fv.
+
+4.8.14. Finished fast OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 23 bits (of 24) from port B of cell $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.$ad_fp_rounding.sv:43$add$191 ($add).
+Removed top 1 bits (of 2) from port B of cell $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.$procmux$206_CMP1 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.$procmux$212_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.$procmux$213_CMP0 ($eq).
+Removed top 26 bits (of 27) from port A of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:18$mul$94 ($mul).
+Removed top 30 bits (of 32) from port B of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:18$mul$94 ($mul).
+Removed top 29 bits (of 32) from port Y of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:18$mul$94 ($mul).
+Removed top 6 bits (of 32) from port A of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:18$add$95 ($add).
+Removed top 29 bits (of 32) from port B of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:18$add$95 ($add).
+Removed top 5 bits (of 32) from port Y of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:18$add$95 ($add).
+Removed top 5 bits (of 32) from port A of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:18$add$96 ($add).
+Removed top 26 bits (of 27) from port B of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:18$add$96 ($add).
+Removed top 5 bits (of 32) from port Y of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:18$add$96 ($add).
+Removed top 1 bits (of 25) from port A of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:19$add$97 ($add).
+Removed top 1 bits (of 27) from port B of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:21$sub$98 ($sub).
+Removed top 1 bits (of 27) from port B of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:22$ne$100 ($ne).
+Removed top 1 bits (of 25) from mux cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:31$ternary$109 ($mux).
+Removed top 23 bits (of 24) from port B of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:42$add$122 ($add).
+Removed top 2 bits (of 3) from port B of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:44$eq$125 ($eq).
+Removed top 29 bits (of 32) from port B of cell ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:46$le$133 ($le).
+Removed top 1 bits (of 3) from port B of cell ad_fp_rounding_fv.$procmux$237_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell ad_fp_rounding_fv.$procmux$238_CMP0 ($eq).
+Removed top 5 bits (of 32) from wire ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:18$add$95_Y.
+Removed top 29 bits (of 32) from wire ad_fp_rounding_fv.$ad_fp_rounding_fv.sv:18$mul$94_Y.
+Removed top 1 bits (of 25) from wire ad_fp_rounding_fv.ref_mag.
+Removed top 1 bits (of 27) from wire ad_fp_rounding_fv.lo4.
+
+4.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000..
+Finding unused cells or wires in module \ad_fp_rounding_fv..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+4.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.12. Executing OPT pass (performing simple optimizations).
+
+4.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000.
+Optimizing module ad_fp_rounding_fv.
+
+4.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Computing hashes of 20 cells of `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Finding duplicate cells in `$paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000'.
+Finding identical cells in module `\ad_fp_rounding_fv'.
+Computing hashes of 87 cells of `\ad_fp_rounding_fv'.
+Finding duplicate cells in `\ad_fp_rounding_fv'.
+Computing hashes of 86 cells of `\ad_fp_rounding_fv'.
+Finding duplicate cells in `\ad_fp_rounding_fv'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000..
+Finding unused cells or wires in module \ad_fp_rounding_fv..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+4.12.4. Finished fast OPT passes.
+
+4.13. Executing SORT pass.
+
+4.14. Printing statistics.
+
+=== $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       26 wires
+       76 wire bits
+       10 public wires
+       59 public wire bits
+        9 ports
+       58 port bits
+       20 cells
+        1   $add
+        6   $eq
+        3   $logic_and
+        3   $logic_not
+        2   $mux
+        1   $not
+        2   $pmux
+        2   $reduce_or
+
+=== ad_fp_rounding_fv ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       80 wires
+      380 wire bits
+       19 public wires
+      268 public wire bits
+        5 ports
+       31 port bits
+       85 cells
+        4   $add
+       17   $check
+       14   $eq
+        1   $gt
+        2   $le
+       17   $logic_and
+        9   $logic_not
+        4   $logic_or
+        1   $lt
+        1   $mul
+        9   $mux
+        1   $ne
+        1   $not
+        1   $pmux
+        1   $reduce_bool
+        2   $sub
+        1 submodules
+        1   $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      105 ad_fp_rounding_fv
+       20 $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000
+
+        +----------Count including submodules.
+        | 
+      106 wires
+      456 wire bits
+       29 public wires
+      327 public wire bits
+       14 ports
+       89 port bits
+        - memories
+        - memory bits
+        - processes
+      105 cells
+        5   $add
+       17   $check
+       20   $eq
+        1   $gt
+        2   $le
+       20   $logic_and
+       12   $logic_not
+        4   $logic_or
+        1   $lt
+        1   $mul
+       11   $mux
+        1   $ne
+        2   $not
+        3   $pmux
+        1   $reduce_bool
+        2   $reduce_or
+        2   $sub
+        1 submodules
+        1   $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000
+
+4.15. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000...
+Checking module ad_fp_rounding_fv...
+Found and reported 0 problems.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `ad_fp_rounding_fv'. Setting top module to ad_fp_rounding_fv.
+
+5.1. Analyzing design hierarchy..
+Top module:  \ad_fp_rounding_fv
+Used module:     $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000
+
+5.2. Analyzing design hierarchy..
+Top module:  \ad_fp_rounding_fv
+Used module:     $paramod\ad_fp_rounding\DAT_WIDTH=s32'00000000000000000000000000011000
+Removed 0 unused modules.
+Module ad_fp_rounding_fv directly or indirectly contains formal properties -> setting "keep" attribute.
+
+6. Executing jny backend.
+
+7. Executing RTLIL backend.
+Output filename: ../model/design.il
+
+End of script. Logfile hash: 810161e557, time: 0.03s, user: 0.04s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 16% 5x opt_clean (0 sec), 10% 6x opt_expr (0 sec), ...
